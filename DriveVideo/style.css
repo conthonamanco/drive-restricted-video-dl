@@ -23,7 +23,8 @@ section,dialog{background:white;border:1px solid var(--line);border-radius:15px;
 .account,.top{border-bottom:1px solid var(--line)}
 .mark,#empty svg{background:#eaf2ff;color:var(--blue);padding:11px;border-radius:12px}
 .mark svg{height:23px;width:23px}
-.account a,#choose,small,#clear,#summary{margin-left:auto}
+#account,#choose,small,#clear,#summary{margin-left:auto}
+#account{min-height:40px}
 p,#summary{margin:2px 0 0;color:var(--muted);font-size:13px}
 .inside{padding:18px 24px}
 small{font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;color:#385373;background:#eef3fa}
@@ -67,7 +68,7 @@ dialog button{margin:20px 0 0 auto}
  .flex{flex-wrap:wrap;gap:8px}
  .account,.controls,.inside,.top,.row{padding:15px}
  .mark{display:none}
- .account a,#choose{margin-left:0}
+ #account,#choose{margin-left:0}
  .destination div{flex:1}
  #clear{margin-left:0}
  .controls{justify-content:space-between}

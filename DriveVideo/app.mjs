@@ -8,7 +8,7 @@ function message(text,error=false) {
 }
 function controls() {
   const busy=Boolean(active);
-  for (const id of ["links","choose","jobs","clear"]) $(id).disabled=busy;
+  for (const id of ["links","choose","jobs","clear","account"]) $(id).disabled=busy;
   $("stop").hidden=!busy;
   $("start").hidden=busy;
   $("start").disabled=!valid || !rows.some(row=>["ready","stopped","failed"].includes(row.status));
@@ -29,6 +29,7 @@ function makeRow(file) {
   const root=document.createElement("div");
   const number=element(root,"span","number");
   const title=element(root,"div","title");
+  if (file.account) element(title,"small","", "Tài khoản "+file.account);
   const link=element(title,"a","link",file.id+" ↗");
   link.href=driveUrl(file);
   link.target="_blank";
@@ -60,20 +61,22 @@ function change(row,status,label,detail) {
   }
 }
 function parse() {
-  const {files,invalid,repeats}=parseLinks($("links").value);
+  const {files,invalid,repeats,conflict}=parseLinks($("links").value,$("account").value);
   const prior=new Map(rows.map(r=>[r.file.id+"/"+r.file.key,r]));
   rows=files.slice(0,limit).map((file,i)=>{
-    const row=prior.get(file.id+"/"+file.key) || makeRow(file);
+    const old=prior.get(file.id+"/"+file.key);
+    const row=old && (old.status==="done" || old.file.account===file.account) ? old : makeRow(file);
     row.number.textContent=i+1;
     return row;
   });
   $("list").replaceChildren(...rows.map(r=>r.root));
   $("count").textContent=files.length+" / "+limit+" link";
-  valid=files.length>0 && files.length<=limit && !invalid;
+  valid=files.length>0 && files.length<=limit && !invalid && !conflict;
   $("hint").textContent=files.length>limit?"Tối đa 50 video mỗi lần. Hãy chia nhỏ danh sách."
-    :invalid?invalid+" mục không hợp lệ. Chỉ dán link tệp Google Drive, không dán cookie hoặc link thư mục."
+    :conflict?"Cùng một tệp có nhiều số tài khoản. Chọn một tài khoản ở trên hoặc sửa link."
+    :invalid?invalid+" mục không hợp lệ. Dùng link tệp Drive với số tài khoản hoặc chọn tài khoản ở trên. Không dán cookie."
     :repeats?"Đã gộp "+repeats+" link trùng.":"Có thể dán nhiều link cùng lúc. Link trùng sẽ được gộp.";
-  $("hint").classList.toggle("error",!!invalid||files.length>limit);
+  $("hint").classList.toggle("error",!!invalid||conflict||files.length>limit);
   controls();
 }
 async function choose() {
@@ -152,6 +155,13 @@ async function run(items,approval=null) {
       rows.every(r=>r.status==="done")?"Đã tải xong danh sách.":"Sẵn sàng tải các video còn lại.",!!failed);
   }
 }
+for (let i=0;i<10;i++) $("account").add(new Option("Tài khoản "+i,String(i)));
+$("account").onchange=()=>{
+  const account=$("account").value;
+  $("openDrive").href="https://drive.google.com/"+(account?"drive/u/"+account+"/":"");
+  parse();
+  message("Mở Drive để kiểm tra tài khoản. Các video đã lưu sẽ được giữ lại.");
+};
 $("links").oninput=parse;
 $("choose").onclick=choose;
 $("help").onclick=()=>$("guide").showModal();

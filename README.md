@@ -17,6 +17,8 @@ Bạn có thể dùng ngay tiện ích mà không cần cài Node.js hay chạy 
 
 ## Tải video
 
+Nếu đăng nhập nhiều Gmail, mở Drive bằng tài khoản có quyền tải và xem số sau `/u/` trong thanh địa chỉ. Ví dụ, với `/drive/u/1/`, chọn **Tài khoản 1** trong tiện ích. Bấm **Mở Drive** để kiểm tra lại. Chế độ **Theo link** giữ số tài khoản có trong từng link và dùng phiên mặc định nếu link không ghi số.
+
 Dán tối đa 50 link tệp mỗi lượt. Tiện ích tự gộp các link trùng. Chọn thư mục đích, đặt số video tải đồng thời từ 1 đến 4 rồi nhấn **Bắt đầu tải**.
 
 Giữ tab mở để theo dõi tiến độ. Bạn có thể dừng hàng đợi và thử lại từng tệp. Khi thử lại, video được tải từ đầu. Các tệp trùng tên trong thư mục được đánh số.
