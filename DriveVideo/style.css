@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{--blue:#1d5ed9;--navy:#112440;--muted:#566882;--line:#dce4ef}
+body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;background:#f3f6fb;color:var(--navy)}
+.symbols,[hidden]{display:none!important}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(968px,93%);margin:auto}
+header{background:var(--navy);color:white}
+header div,.flex,button,.button,.mark,#empty{display:flex;align-items:center;gap:12px}
+header div{height:64px}
+header strong{font-size:20px;letter-spacing:-.4px}
+button,.button,select{font:inherit;font-size:14px;font-weight:600;background:white;color:var(--blue);border:1px solid #c8d7f0;border-radius:8px;padding:9px 15px;cursor:pointer;gap:8px;text-decoration:none;justify-content:center;white-space:nowrap;min-height:40px}
+button:hover,.button:hover{background:#edf4ff}
+button:disabled{opacity:.52;cursor:default}
+button.primary{background:var(--blue);color:white;border-color:transparent;padding-inline:22px}
+button.primary:enabled:hover{background:#114cbd}
+#help{margin-left:auto;background:transparent;border-color:#42536c;color:white}
+#help:hover{background:#223e63}
+h1{font-size:26px;margin:26px 0 18px;letter-spacing:-.5px}
+h2{font-size:18px;margin:0}
+label,b{font-weight:600;font-size:15px}
+section,dialog{background:white;border:1px solid var(--line);border-radius:15px;margin-bottom:20px;box-shadow:0 3px 10px #2b487108}
+.account,.controls,.top{padding:17px 24px}
+.account,.top{border-bottom:1px solid var(--line)}
+.mark,#empty svg{background:#eaf2ff;color:var(--blue);padding:11px;border-radius:12px}
+.mark svg{height:23px;width:23px}
+.account a,#choose,small,#clear,#summary{margin-left:auto}
+p,#summary{margin:2px 0 0;color:var(--muted);font-size:13px}
+.inside{padding:18px 24px}
+small{font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;color:#385373;background:#eef3fa}
+textarea{width:100%;font:14px/1.65 "Segoe UI",Arial,sans-serif;padding:12px 14px;border:1px solid #c6d2e3;border-radius:9px;resize:vertical;min-height:85px;height:107px;color:var(--navy);margin:9px 0 0}
+textarea::placeholder{color:#708097}
+:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #266bff16}
+.destination{margin-top:17px}
+.destination svg{height:22px;width:22px;color:#526889}
+#where{overflow-wrap:anywhere}
+.controls{border-top:1px solid var(--line);gap:10px}
+.controls label{font-size:14px}
+select{font-weight:500;color:var(--navy);padding:6px 12px;min-height:36px;border-color:var(--line)}
+#clear{border-color:transparent;color:var(--muted)}
+#stop,.error,#message.error{color:#b42331}
+#stop{border-color:#efb4b9}
+#empty{padding:28px 12px;flex-direction:column;gap:6px}
+#empty svg{width:43px;height:43px;background:#f2f6fc;color:#6782a5}
+.row{padding:17px 24px;display:grid;grid-template-columns:24px minmax(0,1fr) minmax(160px,30%) 120px;gap:12px;align-items:center}
+.row+.row{border-top:1px solid var(--line)}
+.number{color:var(--muted);font-variant-numeric:tabular-nums}
+.row a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--navy);text-decoration:none}
+.row a:hover{color:var(--blue);text-decoration:underline}
+.row p{font-size:12.5px;overflow-wrap:anywhere}
+progress{display:block;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;margin:6px 0}
+progress::-webkit-progress-bar{background:#e9eff8}
+progress::-webkit-progress-value{background:var(--blue)}
+.done progress::-webkit-progress-value{background:#179778}
+.done .state,.done .detail{color:#147553}
+.warn .detail{color:#895900}
+.failed .detail{color:#b42331}
+.state{justify-self:end;font-size:13px;color:var(--muted);font-weight:600}
+.state button{min-height:32px;font-size:13px;padding:5px 10px}
+.foot{text-align:center;margin:20px auto 30px}
+dialog{color:var(--navy);margin:auto;width:min(500px,92%);padding:25px}
+dialog::backdrop{background:#0a1b3c77}
+ol{padding-left:21px}
+li{margin-bottom:12px}
+dialog button{margin:20px 0 0 auto}
+@media(max-width:670px){
+ .flex{flex-wrap:wrap;gap:8px}
+ .account,.controls,.inside,.top,.row{padding:15px}
+ .mark{display:none}
+ .account a,#choose{margin-left:0}
+ .destination div{flex:1}
+ #clear{margin-left:0}
+ .controls{justify-content:space-between}
+ .row{grid-template-columns:20px minmax(0,1fr) auto;gap:6px}
+ .meter{grid-row:2;grid-column:2/-1}
+ h1{font-size:22px}
+}

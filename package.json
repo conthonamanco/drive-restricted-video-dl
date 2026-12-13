@@ -1,0 +1,13 @@
+{
+  "name": "drive-video-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiện ích Chrome và Edge tải hàng loạt video được phép tải từ Google Drive.",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

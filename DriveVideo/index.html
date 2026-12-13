@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive Video · Tải hàng loạt</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M10 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-5M10 14 21 3m-8 0h8v8"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4c0 9-3 13-9 16C6 19 3 15 3 6ZM8 12l3 3 5-6"/></symbol>
+</svg>
+<header><div class="wrap"><img alt="" src="icon.png" width="35" height="35"><strong>Drive Video</strong>
+<button id="help"><svg><use href="#book"/></svg>Hướng dẫn</button></div></header>
+<main class="wrap">
+<h1>Tải video Google Drive</h1>
+<section>
+<div class="account flex">
+<div class="mark"><svg><use href="#shield"/></svg></div>
+<div><b>Phiên Google trên trình duyệt</b>
+<p>Dùng tài khoản có quyền tải video. Không cần xuất cookie.</p></div>
+<a class="button" href="https://drive.google.com/" target="_blank" rel="noreferrer">Mở Drive <svg><use href="#ext"/></svg></a>
+</div>
+<div class="inside">
+<div class="flex"><label for="links">Link video</label><small id="count">0 / 50 link</small></div>
+<textarea id="links" maxlength="60000" spellcheck="false" placeholder="Dán link Google Drive, mỗi dòng một link&#10;https://drive.google.com/file/d/…/view"></textarea>
+<p id="hint">Có thể dán nhiều link cùng lúc. Link trùng sẽ được gộp.</p>
+<div class="destination flex">
+<svg><use href="#folder"/></svg>
+<div><b>Lưu video vào</b><p id="where">Chưa chọn thư mục</p></div>
+<button id="choose">Chọn thư mục</button>
+</div>
+</div>
+<div class="controls flex">
+<label for="jobs">Tải đồng thời</label>
+<select id="jobs"><option value="1">1 video</option><option selected value="2">2 video</option><option value="3">3 video</option><option value="4">4 video</option></select>
+<button id="clear">Xóa danh sách</button>
+<button id="start" class="primary" disabled><svg><use href="#down"/></svg>Bắt đầu tải</button>
+<button id="stop" hidden>Dừng tải</button>
+</div>
+</section>
+<section id="queue">
+<div class="flex top"><h2>Tiến độ tải</h2><span id="summary" role="status">Chưa có video</span></div>
+<div id="empty"><svg><use href="#film"/></svg><p>Dán link phía trên để tạo danh sách tải.</p></div>
+<div id="list"></div>
+</section>
+<p class="foot" id="message" role="status">Giữ tab này mở trong khi tải video.</p>
+</main>
+<dialog id="guide">
+<h2>Cách tải video</h2>
+<ol>
+<li>Mở Drive và kiểm tra tài khoản đang dùng có quyền tải tệp. Nếu bạn dùng nhiều tài khoản, hãy dùng hồ sơ trình duyệt riêng cho tài khoản phù hợp.</li>
+<li>Chọn video trong Drive, sao chép đường liên kết rồi dán vào ô Link video. Mỗi lượt tối đa 50 video khác nhau.</li>
+<li>Chọn thư mục lưu, cho phép ghi tệp rồi nhấn <b>Bắt đầu tải</b>. Các tệp trùng tên sẽ được đánh số.</li>
+<li>Nếu Drive không quét được tệp lớn, hãy kiểm tra nguồn trước khi xác nhận từng tệp. Nếu quyền tải bị hạn chế, hãy liên hệ chủ tệp.</li>
+</ol>
+<p>Chỉ tải tệp gốc được Drive cho phép. Tiện ích không đọc giá trị cookie. Danh sách được xóa khi đóng tab.</p>
+<form method="dialog"><button type="submit" class="primary">Đã hiểu</button></form>
+</dialog>
+</body></html>
