@@ -24,9 +24,10 @@
 <section>
 <div class="account flex">
 <div class="mark"><svg><use href="#shield"/></svg></div>
-<div><b>Phiên Google trên trình duyệt</b>
-<p>Dùng tài khoản có quyền tải video. Không cần xuất cookie.</p></div>
-<a class="button" href="https://drive.google.com/" target="_blank" rel="noreferrer">Mở Drive <svg><use href="#ext"/></svg></a>
+<div><label for="account">Tài khoản Google</label>
+<p>Ví dụ, nếu địa chỉ Drive có <bdi>/u/1/</bdi>, chọn tài khoản 1. Không cần xuất cookie.</p></div>
+<select id="account"><option value="">Theo link</option></select>
+<a id="openDrive" class="button" href="https://drive.google.com/" target="_blank" rel="noreferrer">Mở Drive <svg><use href="#ext"/></svg></a>
 </div>
 <div class="inside">
 <div class="flex"><label for="links">Link video</label><small id="count">0 / 50 link</small></div>
@@ -56,12 +57,12 @@
 <dialog id="guide">
 <h2>Cách tải video</h2>
 <ol>
-<li>Mở Drive và kiểm tra tài khoản đang dùng có quyền tải tệp. Nếu bạn dùng nhiều tài khoản, hãy dùng hồ sơ trình duyệt riêng cho tài khoản phù hợp.</li>
+<li>Mở Drive và kiểm tra tài khoản có quyền xem video. Chế độ <b>Theo link</b> dùng số tài khoản trong từng link hoặc phiên mặc định nếu link không ghi số. Chọn một số để dùng chung cho cả danh sách.</li>
 <li>Chọn video trong Drive, sao chép đường liên kết rồi dán vào ô Link video. Mỗi lượt tối đa 50 video khác nhau.</li>
 <li>Chọn thư mục lưu, cho phép ghi tệp rồi nhấn <b>Bắt đầu tải</b>. Các tệp trùng tên sẽ được đánh số.</li>
-<li>Nếu Drive không quét được tệp lớn, hãy kiểm tra nguồn trước khi xác nhận từng tệp. Nếu quyền tải bị hạn chế, hãy liên hệ chủ tệp.</li>
+<li>Tiện ích hỗ trợ cả video bị chặn tải: nếu tài khoản có quyền xem nhưng không có quyền tải, tiện ích tự động thử tải qua stream. Nếu Drive không quét được tệp lớn, xác nhận trước khi tải.</li>
 </ol>
-<p>Chỉ tải tệp gốc được Drive cho phép. Tiện ích không đọc giá trị cookie. Danh sách được xóa khi đóng tab.</p>
+<p>Tiện ích dùng phiên đăng nhập của trình duyệt, không đọc cookie. Chỉ hoạt động với tài khoản có quyền xem tệp. Danh sách được xóa khi đóng tab.</p>
 <form method="dialog"><button type="submit" class="primary">Đã hiểu</button></form>
 </dialog>
 </body></html>

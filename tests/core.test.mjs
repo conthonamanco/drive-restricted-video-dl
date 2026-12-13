@@ -12,6 +12,27 @@ test("Giữ resourcekey và gộp link theo ID",()=>{
   assert.equal(repeats,1);
   assert.equal(new URL(driveUrl(files[0],true)).searchParams.get("resourcekey"),"0_test");
 });
+test("Giữ số phiên Google cho cả link xem và tải, kể cả số 0",()=>{
+  for (const account of ["0","1","2"]) {
+    const path=link.replace("/file/d/","/file/u/"+account+"/d/");
+    const parsed=parseLinks(link+" "+path+" "+link+"?authuser="+account);
+    assert.equal(parsed.conflict,false);
+    assert.equal(parsed.repeats,2);
+    for (const download of [false,true]) {
+      assert.equal(new URL(driveUrl(parsed.files[0],download)).searchParams.get("authuser"),account);
+    }
+  }
+  assert.equal(driveUrl(parseLinks(link).files[0]),link);
+});
+test("Yêu cầu chọn tài khoản khi một tệp có nhiều số phiên",()=>{
+  const links=link+"?authuser=0 "+link+"?authuser=1";
+  assert.equal(parseLinks(links).conflict,true);
+  assert.equal(parseLinks(link.replace("/file/d/","/file/u/1/d/")+"?authuser=2").conflict,true);
+  const selected=parseLinks(links,"0");
+  assert.equal(selected.conflict,false);
+  assert.equal(selected.files[0].account,"0");
+  assert.equal(parseLinks(link+"?authuser=bad").invalid,1);
+});
 test("Loại tên miền giả, thư mục, URL có thông tin đăng nhập và nội dung tùy ý",()=>{
   const parsed=parseLinks(["https://drive.google.com.evil.test/file/d/sample_video_001/view",
     "https://drive.google.com/drive/folders/sample_video_001","https://example@drive.google.com/file/d/sample_video_001/view","x=y"].join("\n"));
@@ -68,4 +89,19 @@ test("Dòng dữ liệu đủ độ dài được lưu",async t=>{
   const result=await download(file,directory,new AbortController().signal,()=>{});
   assert.equal(result.size,200);
   assert.equal(state.commit,1);
+});
+test("Phân biệt đăng nhập, quyền, link sai và hạn mức trước khi tạo tệp",async t=>{
+  // calls=2 for insufficientFilePermissions: code retries via stream fallback (get_video_info)
+  for (const [status,reason,expected,calls=1] of [
+    [401,null,/đăng nhập/],[404,null,/Không tìm thấy/],[429,null,/giới hạn/],
+    [403,"insufficientFilePermissions",/quyền xem/,2],[403,"downloadQuotaExceeded",/giới hạn/],
+    [403,"unknown",/403/],[403,null,/403/]
+  ]) {
+    const fetch=t.mock.method(globalThis,"fetch",async()=>reason
+      ? Response.json({error:{errors:[{reason}]}},{status})
+      : new Response("Error",{status}));
+    await assert.rejects(download(file,null,new AbortController().signal,()=>{}),expected);
+    assert.equal(fetch.mock.callCount(),calls);
+    fetch.mock.restore();
+  }
 });
